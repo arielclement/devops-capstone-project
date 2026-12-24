@@ -57,6 +57,7 @@ def create_accounts():
         jsonify(message), status.HTTP_201_CREATED, {"Location": location_url}
     )
 
+
 ######################################################################
 # LIST ALL ACCOUNTS
 ######################################################################
@@ -73,6 +74,7 @@ def list_accounts():
     app.logger.info(f"Returning {len(account_list)} accounts")
     return jsonify(account_list), status.HTTP_200_OK
 
+
 ######################################################################
 # READ AN ACCOUNT
 ######################################################################
@@ -84,11 +86,12 @@ def get_account(account_id):
     """
     app.logger.info(f"Request to read an account with id: {account_id}")
     account = Account.find(account_id)
-    
+
     if account is None:
         abort(status.HTTP_404_NOT_FOUND, f"Account with id [{account_id}] could not be found.")
 
     return account.serialize(), status.HTTP_200_OK
+
 
 ######################################################################
 # UPDATE AN EXISTING ACCOUNT
@@ -100,15 +103,16 @@ def update_account(account_id):
     This endpoint will update an Account based on the posted data
     """
     app.logger.info(f"Request to update an account with id: {account_id}")
-    
+
     account = Account.find(account_id)
     if account is None:
         abort(status.HTTP_404_NOT_FOUND, f"Account with id [{account_id}] could not be found.")
 
     account.deserialize(request.get_json())
     account.update()
-    
+
     return account.serialize(), status.HTTP_200_OK
+
 
 ######################################################################
 # DELETE AN ACCOUNT
